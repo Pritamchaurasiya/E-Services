@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Services CSC GRAHAK SEWA KENDRA</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>CSC GRAHAK SEWA KENDRA</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section id="home" class="hero">
+            <div class="container">
+                <h2>Welcome to Common Service Center</h2>
+                <p>Your one-stop solution for all government and non-government services.</p>
+                <button class="btn-primary">Get Started</button>
+            </div>
+        </section>
+
+        <section id="services" class="section">
+            <div class="container">
+                <h2>Our Services</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Aadhaar Services</h3>
+                        <p>Enrollment and updates.</p>
+                    </div>
+                    <div class="card">
+                        <h3>PAN Card</h3>
+                        <p>Apply for new PAN or corrections.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Passport</h3>
+                        <p>Passport application services.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Bill Payments</h3>
+                        <p>Electricity, Water, and Gas bills.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" id="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 CSC GRAHAK SEWA KENDRA. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
