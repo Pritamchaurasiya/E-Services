@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111827" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='20' height='16' x='2' y='4' rx='2'/><path d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/></svg>">
+    <title>CSC Grahak Sewa Kendra - Coming Soon</title>
+    <meta name="description" content="E-Services CSC Grahak Sewa Kendra Web Portal - Coming Soon">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --text-color: #1f2937;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-secondary: #4b5563;
+            --badge-bg: #dbeafe;
+            --badge-text: #1e40af;
+            --button-text: #ffffff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary-color: #60a5fa;
+                --text-color: #f9fafb;
+                --bg-color: #111827;
+                --card-bg: #1f2937;
+                --text-secondary: #d1d5db;
+                --badge-bg: #1e3a8a;
+                --badge-text: #dbeafe;
+                --button-text: #1f2937;
+            }
+        }
+
+        ::selection {
+            background-color: var(--primary-color);
+            color: var(--button-text);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            line-height: 1.5;
+        }
+        main {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            max-width: 600px;
+            text-align: center;
+            contain: content;
+        }
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 auto 2rem;
+            text-align: left;
+            display: inline-block;
+        }
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+        .features-list svg {
+            color: var(--primary-color);
+            flex-shrink: 0;
+        }
+        .status-badge {
+            display: inline-block;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--primary-color);
+            color: var(--button-text);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            margin-top: 1rem;
+            will-change: transform, opacity;
+        }
+        .cta-button svg {
+            pointer-events: none;
+        }
+        .cta-button:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        .cta-button:focus-visible {
+            outline: 2px solid var(--text-color);
+            outline-offset: 2px;
+        }
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -100%);
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0 0 6px 6px;
+            z-index: 100;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+        .skip-link:focus {
+            transform: translate(-50%, 0);
+            outline: 2px solid var(--text-color);
+            outline-offset: 2px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        main {
+            animation: fadeIn 0.6s ease-out forwards;
+            will-change: transform, opacity;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            main {
+                animation: none;
+                will-change: auto;
+            }
+            .cta-button {
+                will-change: auto;
+            }
+        }
+
+        @media print {
+            body {
+                background: none;
+                display: block;
+                color: black;
+            }
+            main {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+                animation: none;
+                margin: 0;
+                border: none;
+            }
+            h1, p, li {
+                color: black;
+            }
+            .skip-link, .status-badge {
+                display: none;
+            }
+            .cta-button {
+                border: 1px solid black;
+                background: none;
+                color: black;
+                text-decoration: none;
+                padding: 0.5rem 1rem;
+            }
+            .cta-button::after {
+                content: " (" attr(data-print-email) ")";
+                font-weight: normal;
+                font-size: 0.9em;
+            }
+            svg {
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <svg style="display: none;">
+        <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+        </symbol>
+    </svg>
+    <main role="main" id="main-content" tabindex="-1">
+        <span class="status-badge" role="status">Coming Soon</span>
+        <h1>CSC Grahak Sewa Kendra</h1>
+        <p>We are building a new portal for E-Services. Please check back later.</p>
+
+        <ul class="features-list">
+            <li>
+                <svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg>
+                Bill Payments & Recharges
+            </li>
+            <li>
+                <svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg>
+                Government ID Services
+            </li>
+            <li>
+                <svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg>
+                Banking & Financial Services
+            </li>
+        </ul>
+
+        <p>For urgent inquiries, please contact your local center.</p>
+        <a href="mailto:support@csc-services.com?subject=CSC%20Portal%20Inquiry" class="cta-button" aria-label="Contact support via email" data-print-email="support@csc-services.com">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Contact Support
+        </a>
+    </main>
+</body>
+</html>
